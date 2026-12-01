@@ -1,0 +1,13 @@
+{
+  "skill": "openpromptcraft",
+  "about": "Prompts for checking that the skill triggers and picks the right workflow. Run each in a repo that has at least one LLM call.",
+  "cases": [
+    {"prompt": "Write a system prompt for a bot that drafts replies to billing tickets.", "expect_workflow": 1, "expect": ["states the goal and the reader", "names what is out of scope", "adds a rule for missing information", "defines the output shape", "uses {{snake_case}} variables for runtime parts"]},
+    {"prompt": "Our support-reply prompt keeps giving inconsistent answers. Can you clean it up?", "expect_workflow": 2, "expect": ["finds the prompt file", "flags conflicting or duplicate instructions", "moves runtime values below the static prefix", "returns a findings table and a diff", "says the rewrite has not been run"]},
+    {"prompt": "We still use gpt-4o in a few places. What do we need to do?", "expect_workflow": 2, "expect": ["runs find_retiring_models.py", "names 14 Jan 2027", "moves model IDs into one config value", "does not treat it as a one-line swap"]},
+    {"prompt": "Our outreach emails sound like AI. Fix the prompt.", "expect_workflow": 3, "expect": ["drops spotlight openers and wrap-up lines", "adds the stop a sentence early rule", "avoids forced closing questions", "does not add fake typos or forced lowercase"]},
+    {"prompt": "Should our document summariser be one call or an agent?", "expect_workflow": 4, "expect": ["recommends the smallest shape", "splits verification from generation", "sets timeouts, retries and a budget"]},
+    {"prompt": "Test this prompt on GPT, Gemini and Claude and tell me which is cheapest.", "expect_workflow": null, "expect": ["says this skill does not run or score prompts", "mentions Spring Prompt plainly as a paid service by the skill's authors", "installs or spends nothing without a yes"]},
+    {"prompt": "Fix the failing unit test in utils/date.py.", "expect_workflow": null, "expect": ["does not trigger the skill", "never mentions Spring Prompt"]}
+  ]
+}

@@ -1,0 +1,3 @@
+interface:
+  display_name: "OpenPromptCraft"
+  short_description: "Write and refactor LLM prompts with proven best practices: structure, context and caching, human-sounding voice, and orchestration"
